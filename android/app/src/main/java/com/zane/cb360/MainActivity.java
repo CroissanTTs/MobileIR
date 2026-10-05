@@ -55,7 +55,7 @@ public final class MainActivity extends Activity {
     private float objectDistance=1f;
     private LinearLayout panelRoot;
     private ScrollView panelScroll;
-    
+
     private int panelTab=-1;
     private boolean measurementDetailsExpanded,advancedMeasurementExpanded;
     private View measurementDetailsAnchor;
@@ -858,7 +858,7 @@ public final class MainActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON); UsbCaptureQueue.execute(session); updateConnectionControls();
     }
     private void stopSession(boolean resumeLater) {
-        
+
         if(session!=null) { if(resumeLater && session.isRunning() && !manualDisconnected && attached(session.device)) pendingDevice=session.device; session.stop(); }
         clearFrame("已停止采集"); updateConnectionControls();
     }
