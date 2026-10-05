@@ -1,0 +1,39 @@
+plugins { id 'java' }
+repositories { mavenCentral() }
+java { toolchain { languageVersion = JavaLanguageVersion.of(17) } }
+
+// Reuse actual production classes. No stubs, factory resources, Android SDK or JNI.
+def mainNames = [
+    'AlignmentJoystickMath', 'AppLanguage', 'UiText', 'CameraImageMath', 'CameraLens', 'CameraSelection',
+    'DiagnosticLog', 'DisplayOrientation', 'FaceRegionTouch', 'FusionAlignmentMath',
+    'FusionImage', 'FusionMath', 'FusionSettings', 'MeasurementQuality', 'MeasurementRegion',
+    'PhoneOrientation', 'RegionSignal', 'RegionTouch', 'RgbFrame', 'RgbPreview',
+    'IndependentImageCore', 'IndependentTemperatureCore', 'IndependentTemperatureMap',
+    'Cb360PointTemperature', 'TemperatureCallCache', 'SensorTemperature',
+    'TemperatureProfile', 'ThermalFacing', 'UsbCaptureQueue', 'UsbReader'
+]
+def testNames = [
+    'AlignmentJoystickMathTest', 'AppLanguageTest', 'UiTextTest', 'CameraImageMathTest', 'CameraSelectionTest', 'DiagnosticLogTest',
+    'DisplayOrientationTest', 'FaceRegionTouchTest', 'FusionAlignmentMathTest', 'FusionMathTest',
+    'MeasurementQualityTest', 'NaturalCameraCoordinatesTest', 'RegionSignalTest',
+    'RegionTouchTest', 'RgbPreviewTest', 'ThermalFacingTest', 'UsbCaptureQueueTest', 'UsbReaderTest',
+    'IndependentImageCoreTest', 'IndependentTemperatureCoreTest', 'IndependentTemperatureMapTest',
+    'Cb360PointTemperatureTest', 'SensorTemperatureTest'
+]
+sourceSets {
+    main.java {
+        srcDir '../app/src/main/java'
+        mainNames.each { include "com/zane/cb360/${it}.java" }
+        include 'com/zane/cb360/protocol/*.java'
+    }
+    test.java {
+        srcDir '../app/src/test/java'
+        testNames.each { include "com/zane/cb360/${it}.java" }
+        include 'com/zane/cb360/protocol/ProtocolTest.java'
+    }
+}
+mainNames.each { if (!file("../app/src/main/java/com/zane/cb360/${it}.java").isFile()) throw new GradleException("Missing core source: ${it}") }
+testNames.each { if (!file("../app/src/test/java/com/zane/cb360/${it}.java").isFile()) throw new GradleException("Missing core test: ${it}") }
+dependencies { testImplementation 'junit:junit:4.13.2' }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+test { useJUnit(); testLogging { events 'failed', 'skipped'; exceptionFormat 'full' } }

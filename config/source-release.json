@@ -1,0 +1,76 @@
+{
+  "required": [
+    "README.md",
+    "README.en.md",
+    "LICENSE",
+    "NOTICE",
+    "CHANGELOG.md",
+    "CONTRIBUTING.md",
+    "SECURITY.md",
+    ".gitignore",
+    ".gitattributes",
+    ".editorconfig",
+    "licenses/Apache-2.0.txt",
+    "docs/BUILDING.md",
+    "docs/RELEASING.md",
+    "docs/PRIVACY.md",
+    "docs/THIRD_PARTY.md",
+    "docs/DISTRIBUTION_AUDIT.md",
+    "docs/screenshots/README.md",
+    "config/source-release.json",
+    "config/local.properties.example",
+    "config/release-signing.env.example",
+    "config/repository.json",
+    "diagnostics/README.md",
+    "android/build.gradle",
+    "android/settings.gradle",
+    "android/gradle.properties",
+    "android/gradlew",
+    "android/gradlew.bat",
+    "android/gradle/wrapper/gradle-wrapper.properties",
+    "android/app/build.gradle",
+    "android/app/src/main/AndroidManifest.xml",
+    "android/core/build.gradle",
+    "android/core/settings.gradle",
+    "scripts/build.sh",
+    "scripts/export_source.py",
+    "docs/ALGORITHM.md",
+    "docs/PROVENANCE.md",
+    "scripts/verify_apk.py"
+  ],
+  "trees": {
+    "android/app/src/main/java": [
+      ".java"
+    ],
+    "android/app/src/main/res": [
+      ".xml"
+    ],
+    "android/app/src/test/java": [
+      ".java"
+    ],
+    "scripts/tests": [
+      ".py"
+    ],
+    ".github": [
+      ".yml",
+      ".md"
+    ],
+    "android/app/src/main/assets": [
+      ".txt"
+    ]
+  },
+  "images": {
+    "docs/screenshots/thermal-inspection.jpg": {
+      "format": "jpeg",
+      "sha256": "a39d09bc958febe1233a16eded96e67e0e3ee8367620206530b1bd3ecfce3252"
+    },
+    "docs/screenshots/rgb-overlay.jpg": {
+      "format": "jpeg",
+      "sha256": "91f7572505dfb769d523030471b1b589c20e74b8c162d2372b0eb5e573d5de74"
+    }
+  },
+  "wrapper": {
+    "path": "android/gradle/wrapper/gradle-wrapper.jar",
+    "sha256": "81a82aaea5abcc8ff68b3dfcb58b3c3c429378efd98e7433460610fecd7ae45f"
+  }
+}

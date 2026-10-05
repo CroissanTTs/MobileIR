@@ -1,0 +1,13 @@
+{
+  "app_name": "Mobile IR",
+  "display_name": "Mobile IR-CB360",
+  "repository_name": "MobileIR",
+  "repository_url": "https://github.com/CroissanTTs/MobileIR",
+  "description": "适配高德 CB360 的增强版 Android 热成像手机端，面向物体温差勘察；目前已具备可用功能，温度准确度尚未经参考工具验证。",
+  "source_license": "MIT",
+  "development_stage": "usable, accuracy validation pending",
+  "screenshots_status": "real-device examples included (2026-10-03)",
+  "default_language": "zh-CN",
+  "languages": ["zh-CN", "en"],
+  "topics": ["android", "thermal-imaging", "cb360", "usb-otg", "temperature", "mobile-ir"]
+}

@@ -1,0 +1,17 @@
+name: 功能建议
+description: 描述实际使用需求
+title: '[Feature] '
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: 使用场景与当前困难
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 预期行为与验收方式
+      description: 区分热图显示、表面温度估算与新增硬件能力。
+    validations:
+      required: true

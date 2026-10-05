@@ -1,0 +1,29 @@
+* text=auto
+*.java text eol=lf
+*.gradle text eol=lf
+*.properties text eol=lf
+*.py text eol=lf
+*.sh text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+android/gradlew text eol=lf
+*.bat text eol=crlf
+*.jar binary
+*.jpg binary
+*.png binary
+
+# Defense for local git archives; the release exporter has its own positive allowlist.
+.tools export-ignore
+analysis export-ignore
+artifacts export-ignore
+design export-ignore
+ScreenShots export-ignore
+backup export-ignore
+docs/analysis export-ignore
+docs/superpowers export-ignore
+android/local.properties export-ignore
+android/app/src/main/jniLibs export-ignore
+android/app/src/main/resources/palettes export-ignore
+android/app/src/test/resources export-ignore
+signing export-ignore

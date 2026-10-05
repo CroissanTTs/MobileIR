@@ -1,0 +1,48 @@
+# Local tooling and private analysis / captures
+/.tools/
+/analysis/
+/artifacts/
+/backup/
+/design/
+/ScreenShots/
+/docs/analysis/
+/docs/superpowers/
+/diagnostics/*
+!/diagnostics/README.md
+
+# Vendor binaries, palettes and device calibration captures are not MIT inputs.
+/android/app/src/main/jniLibs/
+/android/app/src/main/resources/palettes/
+/android/app/src/test/resources/
+
+# Build and machine configuration
+**/.gradle/
+**/build/
+**/out/
+**/local.properties
+**/__pycache__/
+*.py[cod]
+.idea/
+*.iml
+.vscode/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+!*.example
+SOURCE_MANIFEST.json
+
+# Keys, credentials and locally produced packages
+/signing/
+**/signing.properties
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.apk
+*.aab
+*.apks
+*.so
+*.raw
+*.bin

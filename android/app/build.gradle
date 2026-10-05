@@ -1,0 +1,59 @@
+plugins { id 'com.android.application' }
+
+def signingEnv = ['CB360_KEYSTORE_FILE', 'CB360_KEY_ALIAS', 'CB360_KEYSTORE_PASSWORD', 'CB360_KEY_PASSWORD']
+def configuredSigning = signingEnv.every { System.getenv(it)?.trim() }
+def partialSigning = signingEnv.any { System.getenv(it)?.trim() } && !configuredSigning
+def unsignedRelease = providers.gradleProperty('unsignedRelease').map { it == 'true' }.getOrElse(false)
+
+android {
+    namespace 'com.zane.cb360'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'com.zane.cb360'
+        minSdk 21
+        targetSdk 35
+        versionCode 41
+        versionName '0.4.1'
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    buildFeatures { buildConfig true }
+    signingConfigs {
+        release {
+            if (configuredSigning) {
+                storeFile rootProject.file(System.getenv('CB360_KEYSTORE_FILE'))
+                storePassword System.getenv('CB360_KEYSTORE_PASSWORD')
+                keyAlias System.getenv('CB360_KEY_ALIAS')
+                keyPassword System.getenv('CB360_KEY_PASSWORD')
+            }
+        }
+    }
+    buildTypes {
+        debug { minifyEnabled false }
+        // Ordinary Java implementation; keep release behavior aligned with the verified debug build.
+        release { minifyEnabled false; if (configuredSigning) signingConfig signingConfigs.release }
+    }
+    lint { abortOnError true }
+}
+
+tasks.matching { it.name == 'preReleaseBuild' }.configureEach {
+    doFirst {
+        if (partialSigning) throw new GradleException('Incomplete release signing environment. Configure all four CB360_KEY* variables; see docs/RELEASING.md. Values are never printed.')
+        if (!configuredSigning && !unsignedRelease) throw new GradleException('Release signing is not configured. See docs/RELEASING.md; use -PunsignedRelease=true only for a local unsigned artifact.')
+    }
+}
+tasks.withType(Test).configureEach {
+    // Real-device captures stay private. Their source tests remain available for local verification.
+    def omitted = []
+    ['cb360-noh-an00':['**/CapturedCalibrationTest*'],
+     'cb360-noh-an00-011':['**/Cb360CalibrationTest*', '**/Cb360ParametersTest*']].each { group, patterns ->
+        if (!file("src/test/resources/${group}").isDirectory()) {
+            patterns.each { exclude it }
+            if (group == 'cb360-noh-an00-011') filter {
+                excludeTestsMatching 'com.zane.cb360.ThermalRendererTest.capturedSourceDataRemainUnchangedByDisplayEnhancement'
+            }
+            omitted.add(group)
+        }
+    }
+    if (!omitted.isEmpty()) doFirst { logger.lifecycle("Private capture tests omitted (inputs absent): ${omitted.join(', ')}. Public CI runs the standalone core project.") }
+}
+dependencies { testImplementation 'junit:junit:4.13.2' }

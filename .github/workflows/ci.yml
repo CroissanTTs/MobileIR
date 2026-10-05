@@ -1,0 +1,44 @@
+name: Public source checks
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: public-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@0b6dd653ba04f4f93bf581ec31e66cbd7dcb644d # v4
+        with:
+          cache-read-only: ${{ github.event_name == 'pull_request' }}
+      - name: Check public source scope
+        run: python3 scripts/export_source.py --check
+      - name: Test source export and USB transport
+        run: python3 -m unittest discover -s scripts/tests -v
+      - name: Test resource-independent production algorithms
+        run: bash android/gradlew --no-daemon -p android/core test
+      - name: Retain test reports
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: core-test-reports
+          path: |
+            android/core/build/reports/tests/test/
+            android/core/build/test-results/test/
+          if-no-files-found: ignore
+          retention-days: 7

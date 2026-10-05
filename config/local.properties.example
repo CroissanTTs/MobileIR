@@ -1,0 +1,3 @@
+# Copy to android/local.properties and replace with the installed Android SDK path.
+# On Windows, use forward slashes, e.g. C:/Users/your-user/AppData/Local/Android/Sdk.
+sdk.dir=/absolute/path/to/Android/Sdk

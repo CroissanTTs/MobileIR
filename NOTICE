@@ -1,0 +1,20 @@
+Mobile IR — GUIDE CB360 0.4.1
+Copyright (c) 2026 Mobile IR-CB360 contributors
+
+Project-authored application code, independent image/temperature cores,
+documentation and configuration are licensed under MIT (see LICENSE).
+IndependentTemperatureCore previously used a project-chosen GPL-3.0-only
+license; this version also grants MIT for that project-authored implementation.
+Earlier GPL grants remain valid. See docs/PROVENANCE.md.
+
+The Gradle Wrapper is third-party software under Apache-2.0.
+Build/test tooling and platform components retain their own licenses;
+see docs/THIRD_PARTY.md and licenses/Apache-2.0.txt.
+
+The current application includes no vendor NativeCore, FFmpeg, x264,
+vendor palette resources or bundled device calibration captures.
+Private legacy backups are excluded from the public source and build.
+The MIT grant does not cover such backups or third-party research copies.
+
+GUIDE and related product names belong to their respective owners.
+This is an independent community adaptation, not an official GUIDE product.

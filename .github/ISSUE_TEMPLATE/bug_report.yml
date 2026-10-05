@@ -1,0 +1,37 @@
+name: 问题反馈
+description: 连接、热图、温度显示或界面的问题
+title: '[Bug] '
+body:
+  - type: markdown
+    attributes:
+      value: 请勿公开原厂 APK、完整诊断 ZIP、人脸照片、设备序列号或签名密钥。先提供脱敏文字和复现步骤。
+  - type: input
+    id: version
+    attributes:
+      label: APP 版本与来源
+      placeholder: 例如本地编译 Mobile IR 0.3.12
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: 手机型号、Android 版本、CB360 安装方向
+    validations:
+      required: true
+  - type: dropdown
+    id: scene
+    attributes:
+      label: 使用场景
+      options: [物体, 测自己, 测别人, 连接或构建]
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤、预期与实际结果
+      description: 若与温度有关，请描述表面、距离补偿、预热/校正状态和参考工具；不要将颜色视为温度依据。
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: 可公开的脱敏错误片段
+      render: text
