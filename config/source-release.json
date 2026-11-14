@@ -34,6 +34,7 @@
     "android/core/settings.gradle",
     "scripts/build.sh",
     "scripts/export_source.py",
+    ".github/workflows/android-apk.yml",
     "docs/ALGORITHM.md",
     "docs/PROVENANCE.md",
     "scripts/verify_apk.py"

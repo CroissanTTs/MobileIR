@@ -67,7 +67,7 @@ RGB 只提供可见轮廓，温度与测点位置始终来自 CB360。图像增�
 
 ### 安装和语言切换
 
-维护者发布的安装包会放在 [GitHub Releases](https://github.com/CroissanTTs/MobileIR/releases)。首次发布前或需要自行构建时，按下方步骤编译源码。安装后连接 CB360 并允许 USB 访问即可使用热图；RGB 是可选功能，不影响热成像连接。
+维护者发布的安装包会放在 [GitHub Releases](https://github.com/CroissanTTs/MobileIR/releases)。首次发布前或需要自行构建时，按下方步骤编译源码；也可在 **Build Android APK** 工作流的运行记录中下载 `mobile-ir-debug-apk` 产物（调试签名）。安装后连接 CB360 并允许 USB 访问即可使用热图；RGB 是可选功能，不影响热成像连接。
 
 APP 默认中文，点顶部设置图标，在“语言 / Language”中选择 **中文** 或 **English**。选择会保存，重启后沿用。切换语言会重建界面，设备会按连接状态恢复采集；测量和双镜头对齐设置继续保留。中文为仓库默认说明，完整英文版见 [README.en.md](README.en.md)。
 

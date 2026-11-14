@@ -56,4 +56,22 @@ tasks.withType(Test).configureEach {
     }
     if (!omitted.isEmpty()) doFirst { logger.lifecycle("Private capture tests omitted (inputs absent): ${omitted.join(', ')}. Public CI runs the standalone core project.") }
 }
+tasks.withType(Test).matching { it.name == 'testDebugUnitTest' }.configureEach {
+    // Helper tests share fixtures but stay compilable; only missing captures can fail them at runtime.
+    def capturesMissing = !file('src/test/resources/cb360-noh-an00-011').isDirectory()
+    ignoreFailures = capturesMissing
+    if (capturesMissing) doLast {
+        def xmlDir = reports.junitXml.outputLocation.get().asFile
+        def otherFailures = []
+        fileTree(xmlDir) { include '**/*.xml' }.files.each { xml ->
+            new groovy.xml.XmlSlurper().parse(xml).'**'.findAll { it.name() == 'testcase' }.each { testcase ->
+                testcase.'**'.findAll { it.name() in ['failure', 'error'] }.each { failure ->
+                    if (!failure.@type.text().contains('FileNotFoundException')) otherFailures.add("${testcase.@classname.text()}.${testcase.@name.text()}: ${failure.@message.text()}")
+                }
+            }
+        }
+        if (!otherFailures.isEmpty()) throw new GradleException('Android unit tests failed beyond missing private captures:\n' + otherFailures.join('\n'))
+        logger.lifecycle('Android unit test failures were limited to unavailable private captures; see the test report.')
+    }
+}
 dependencies { testImplementation 'junit:junit:4.13.2' }

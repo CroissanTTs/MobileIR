@@ -57,6 +57,14 @@ python -m unittest discover -s scripts/tests -v
 
 Debug 使用本机调试签名；正式签名见 [发布指南](RELEASING.md)。
 
+## 在 GitHub 构建 APK
+
+仓库内置 `.github/workflows/android-apk.yml`，推送 `main` / `master`、提交 PR 或在 Actions 页面手动触发（Run workflow）时自动构建。Runner 使用 Temurin JDK 17、Platform 36 和 Build Tools 35，执行与本地相同的测试、Debug 构建、lint 及 APK 内容审计。
+
+构建成功后，在该次 workflow 的 Artifacts 中下载 `mobile-ir-debug-apk`，内含 `app-debug.apk`、lint 报告和测试报告。产物使用调试签名，可直接安装验证，但不是正式发行签名；二进制仅保留 14 天，且不会自动进入 Release。
+
+缺少私有实机捕获时，依赖这些数据的 Android 单元测试会在运行期跳过并在报告中记录，构建继续；其余测试失败仍会让构建失败。
+
 ## 私有捕获测试
 
 公开源码不含实机捕获。缺少 `src/test/resources/cb360-noh-an00/` 时跳过 `CapturedCalibrationTest`；缺少 `cb360-noh-an00-011/` 时跳过 `Cb360CalibrationTest`、`Cb360ParametersTest`及依赖该捕获的渲染用例，Gradle 会明确打印。其余合成数据测试照常执行。目录存在但不完整会失败，不作为缺失处理。

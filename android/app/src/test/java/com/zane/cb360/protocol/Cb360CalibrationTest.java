@@ -8,7 +8,7 @@ import static org.junit.Assert.*;
 public class Cb360CalibrationTest {
     public static byte[] captured(String name) throws IOException {
         try(InputStream in=Cb360CalibrationTest.class.getResourceAsStream("/cb360-noh-an00-011/"+name)) {
-            if(in==null) throw new IOException("Missing fixture "+name);
+            if(in==null) throw new FileNotFoundException("Missing private capture "+name);
             ByteArrayOutputStream out=new ByteArrayOutputStream(); byte[] b=new byte[4096]; int n;
             while((n=in.read(b))!=-1) out.write(b,0,n); return out.toByteArray();
         }

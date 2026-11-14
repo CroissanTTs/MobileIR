@@ -68,7 +68,7 @@ USB power, connector direction, and Camera2 capabilities differ by phone. Compat
 
 ### Install and choose a language
 
-Maintainer-published APKs will be available in [GitHub Releases](https://github.com/CroissanTTs/MobileIR/releases). Before the first release, or to build your own version, follow the source-build steps below. Connect CB360 and grant USB access to view thermal frames. RGB is optional and does not determine the thermal connection.
+Maintainer-published APKs will be available in [GitHub Releases](https://github.com/CroissanTTs/MobileIR/releases). Before the first release, or to build your own version, follow the source-build steps below. You can also download the debug APK from the `mobile-ir-debug-apk` artifact of the **Build Android APK** workflow run. Connect CB360 and grant USB access to view thermal frames. RGB is optional and does not determine the thermal connection.
 
 The app defaults to Chinese. Tap the top settings icon, open **语言 / Language**, and select **中文** or **English**. Your choice survives restart. Changing the language rebuilds the interface; acquisition resumes according to the device connection, and measurement/alignment settings are retained. The repository's default README is [Chinese](README.md).
 
