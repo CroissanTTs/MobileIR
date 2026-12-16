@@ -10,11 +10,13 @@
 
 APP 显示名为 **Mobile IR**，当前版本 **0.4.1 / versionCode 41**，包名 `com.zane.cb360`。项目仓库：[CroissanTTs/MobileIR](https://github.com/CroissanTTs/MobileIR) · [版本发布](https://github.com/CroissanTTs/MobileIR/releases) · [问题反馈](https://github.com/CroissanTTs/MobileIR/issues)。仓库描述和主题见 [repository.json](config/repository.json)。
 
+**当前正式版：[v0.4.1](https://github.com/CroissanTTs/MobileIR/releases/tag/v0.4.1)** · [下载安装包 MobileIR-0.4.1.apk](https://github.com/CroissanTTs/MobileIR/releases/download/v0.4.1/MobileIR-0.4.1.apk) · [下载校验值](https://github.com/CroissanTTs/MobileIR/releases/download/v0.4.1/SHA256SUMS)
+
 ## 项目背景与当前阶段
 
 本项目起于一台原本面向人脸／人体测温场景的 CB360。在项目维护者此前的使用中，原厂软件的测温表现和操作实用性未能充分满足物体巡查需求，因此参考高德其他产品线（如 MobIR Air）的交互方式和常用功能，独立开发类似的手机端适配软件，将设备用于物体温度勘察与温差观察。
 
-目前处于**已具备可用功能、持续验证和改进**的阶段。尚未使用可靠参考测温工具完成温度准确度验证，也未给出经验证的误差指标；能够显示数值并不代表绝对温度已经测准。现阶段更适合观察热图、寻找相对温差，再在稳定的测量条件下核对表面温度。
+维护者已确认当前版本的使用效果稳定，将 **0.4.1 作为正式稳定版发布**。尚未使用可靠参考测温工具完成温度准确度验证，也未给出经验证的误差指标；功能稳定不等于绝对温度已经测准。适合观察热图、寻找相对温差，再在稳定的测量条件下核对表面温度。
 
 项目自行编写的源码、文档和配置（包括独立成像与温度核心）采用 [MIT](LICENSE)。当前版本仅使用本项目开发的核心算法，正式构建不含原厂 NativeCore、FFmpeg、x264 或原厂色板，不需要原厂 APK。第三方构建和测试工具保留各自许可，见 [NOTICE](NOTICE)、[第三方说明](docs/THIRD_PARTY.md) 和 [来源说明](docs/PROVENANCE.md)。
 
@@ -67,7 +69,13 @@ RGB 只提供可见轮廓，温度与测点位置始终来自 CB360。图像增�
 
 ### 安装和语言切换
 
-维护者发布的安装包会放在 [GitHub Releases](https://github.com/CroissanTTs/MobileIR/releases)。首次发布前或需要自行构建时，按下方步骤编译源码。安装后连接 CB360 并允许 USB 访问即可使用热图；RGB 是可选功能，不影响热成像连接。
+1. 从 [v0.4.1 发布页](https://github.com/CroissanTTs/MobileIR/releases/tag/v0.4.1)下载 `MobileIR-0.4.1.apk`，不是源码 ZIP。
+2. 在 Android 上打开 APK，按系统提示允许当前浏览器或文件管理器安装应用，完成安装。
+3. 连接 CB360，选择 Mobile IR 并允许 USB 访问。RGB 为可选功能，仅打开手机摄像头时需要相机权限。
+
+本次正式版沿用维护者实测的 **Debug 构建及原签名**，文件名不带 `debug`，APK 内容未重新编译或更换签名。“正式稳定版”表示项目的发布状态，不表示切换到 Gradle `release` 构建。包内保留可调试标记；本次面向 GitHub APK 下载分发。签名、更新和后续 Release 构建方式见[发布指南](docs/RELEASING.md)。
+
+已安装本项目相同签名的旧版时，可覆盖安装并保留设置；自行构建或其他来源的同包名 APP 可能使用不同签名。签名不一致时系统会拒绝覆盖，卸载会清除 APP 内设置，需先保存所需内容。安装包的 SHA-256 可与发布页的 `SHA256SUMS` 核对。
 
 APP 默认中文，点顶部设置图标，在“语言 / Language”中选择 **中文** 或 **English**。选择会保存，重启后沿用。切换语言会重建界面，设备会按连接状态恢复采集；测量和双镜头对齐设置继续保留。中文为仓库默认说明，完整英文版见 [README.en.md](README.en.md)。
 
@@ -97,7 +105,7 @@ bash android/gradlew --no-daemon -p android/core test
 bash scripts/build.sh
 ```
 
-脚本执行 Android 单元测试、Debug 构建及 lint。APK 位于 `android/app/build/outputs/apk/debug/app-debug.apk`，并复制到 `artifacts/cb360-verification-0.4.1.apk`。调试签名用于本地测试，正式发布需维护者配置自己的签名。设备标定数据连接时通过 USB 读取，不预置于 APK。
+脚本执行 Android 单元测试、Debug 构建及 lint。APK 位于 `android/app/build/outputs/apk/debug/app-debug.apk`，并复制到 `artifacts/cb360-verification-0.4.1.apk`。本机 Debug 签名与仓库发布包可能不同；源码构建不保证逐字节一致。当前发行包及其签名保持不变，后续非 Debug 构建需配置独立发布签名。设备标定数据连接时通过 USB 读取，不预置于 APK。
 
 具体环境、Windows 命令、测试层级及排错见 [构建指南](docs/BUILDING.md)。发行签名和二进制分发条件见 [发布指南](docs/RELEASING.md)。
 
@@ -196,5 +204,7 @@ APP 源码未声明 INTERNET 权限，无账户、遥测或自动上传功能。
 ## 参与和授权
 
 贡献流程见 [CONTRIBUTING](CONTRIBUTING.md)，漏洞报告见 [SECURITY](SECURITY.md)，版本变更见 [CHANGELOG](CHANGELOG.md)。
+
+独立核心的数据链路与支持范围见[算法说明](docs/ALGORITHM.md)，公开材料与旧版备份的边界见[分发核查](docs/DISTRIBUTION_AUDIT.md)。
 
 本项目自行编写的源码、文档和配置按 [MIT](LICENSE) 授权，保留版权与许可声明即可使用、修改和分发这些材料。Gradle Wrapper 与构建/测试依赖按各自协议处理，见 [NOTICE](NOTICE) 和 [第三方说明](docs/THIRD_PARTY.md)。MIT 不授予原厂依赖、GUIDE商标、设备固件或诊断数据的再分发权。本项目为社区适配实现，不代表 GUIDE 官方产品。

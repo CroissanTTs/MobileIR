@@ -17,13 +17,35 @@ python3 scripts/export_source.py --output artifacts/MobileIR-source-0.4.1
 
 0.4.1 独立运行时不需要原厂内容，可由上述公开源码构建。发布前运行完整测试、lint，检查 APK 无 vendor 库/色板并核对签名、版本及真实设备恢复行为。没有参考工具验证时继续明确温度是表面估算，不能声明测温准确度或医疗用途。
 
-正式签名由维护者提供。复制并参考 `config/release-signing.env.example`，配置全部四项：`CB360_KEYSTORE_FILE`、`CB360_KEY_ALIAS`、`CB360_KEYSTORE_PASSWORD`、`CB360_KEY_PASSWORD`。密钥与值不进入仓库。随后执行：
+### 当前稳定发行：v0.4.1
+
+维护者已确认当前 APK 的使用效果稳定，选择将原包作为首个正式稳定版发布。Git 标签为 `v0.4.1`，versionCode 为 41，下载名为 `MobileIR-0.4.1.apk`。发布渠道标记 stable，不标记 prerelease。
+
+本包继续使用 Debug 构建及已有签名，`debuggable=true`；本次不重编译、不更换签名、不改变算法。GitHub 的稳定发布状态与 Gradle 的 Debug / Release 构建类型独立。此方式用于仓库直接下载分发，不表示已经满足应用商店的发布条件。
+
+已确认安装包的 SHA-256：
+
+```text
+368424b736d95ad589e6286bed6b0cc67447c53d40002d2f9e5ea7ce60f7258b  MobileIR-0.4.1.apk
+```
+
+发布附件包括该 APK、与标签源码对应的 `MobileIR-0.4.1-source.zip`、两者的 `SHA256SUMS`，以及 LICENSE / NOTICE。源码包按正向允许清单导出；标定捕获、原厂备份、本机配置、调试密钥和其他历史产物均不上传。签名核对可运行：
+
+```bash
+apksigner verify --verbose --print-certs artifacts/MobileIR-0.4.1.apk
+```
+
+Android 更新时检查签名。原项目相同签名的旧版可覆盖更新；自行构建的 Debug 包默认使用构建者本机密钥，不保证能覆盖仓库发行包。维护者应私下备份当前签名密钥，不能将密钥与密码纳入 Git 或 Release 附件。
+
+### 后续非 Debug 构建
+
+项目仍保留 Gradle `release` 构建配置；这不是此次 v0.4.1 上传的包。需要使用该配置时，由维护者提供发布签名。复制并参考 `config/release-signing.env.example`，配置全部四项：`CB360_KEYSTORE_FILE`、`CB360_KEY_ALIAS`、`CB360_KEYSTORE_PASSWORD`、`CB360_KEY_PASSWORD`。密钥与值不进入仓库。随后执行：
 
 ```bash
 bash android/gradlew --no-daemon -p android :app:assembleRelease
 ```
 
-本地无签名测试可使用 `-PunsignedRelease=true`；未签名 APK 不能安装。公开 Release 使用正式签名，记录 APK SHA-256，附源代码版本、构建说明、LICENSE 和 NOTICE。调试版用于本地验证，不作为稳定发行签名。
+本地无签名测试可使用 `-PunsignedRelease=true`；未签名 APK 不能安装。后续非 Debug 包应记录签名、APK SHA-256、源代码版本、构建说明、LICENSE 和 NOTICE。切换签名会影响现有用户的覆盖升级能力，应在对应版本发布说明中明确迁移方式。
 
 ## 许可边界与备份
 

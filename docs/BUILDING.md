@@ -55,7 +55,7 @@ python -m unittest discover -s scripts/tests -v
 | 单元测试报告 | `android/app/build/reports/tests/testDebugUnitTest/` |
 | Lint | `android/app/build/reports/lint-results-debug.html` |
 
-Debug 使用本机调试签名；正式签名见 [发布指南](RELEASING.md)。
+Debug 使用本机调试签名，不保证与维护者已发布 APK 的签名或字节一致。当前 v0.4.1 稳定发行保留原 Debug 包；后续非 Debug 构建的签名配置及更新兼容性见 [发布指南](RELEASING.md)。
 
 ## 私有捕获测试
 

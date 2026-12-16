@@ -2,6 +2,15 @@
 
 记录当前可审查实现，不为缺少记录的历史版本补造日期。
 
+## 0.4.1 正式发布 — 2026-12-16
+
+- 维护者确认当前版本的日常使用稳定，将既有 0.4.1 安装包作为首个正式稳定版发布，版本号和 versionCode 41 保持不变。
+- 发布文件为 `MobileIR-0.4.1.apk`；沿用原 Debug 构建和签名，不重新编译或更换算法。稳定发布状态与 Gradle 构建类型分别记录。
+- 中英文 README 补齐直接下载、安装、签名兼容更新、校验值及构建说明；GitHub Release 提供 APK、当前公开源码包和 SHA-256。
+- 温度仍为表面估算，绝对精度尚未通过参考工具验证；原厂备份和私有诊断不进入此次分发。
+
+English: Publishes the existing, maintainer-tested 0.4.1 APK as the first stable release, retaining its Debug build, signing certificate, algorithms, and versionCode 41. Adds bilingual download, installation, update and checksum guidance. Absolute temperature accuracy remains unverified.
+
 ## 0.4.1 — 2026-10-05
 
 - 设置新增“语言 / Language”，支持中文与 English，保存语言选择；界面、状态提示、相机与对齐操作、可访问性及照片文案同步切换。

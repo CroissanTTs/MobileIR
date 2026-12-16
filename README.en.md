@@ -10,11 +10,13 @@ Mobile IR connects to the **GUIDE CB360 USB-C thermal camera** for thermal inspe
 
 App: **Mobile IR**, version **0.4.1 / versionCode 41**, package `com.zane.cb360`. [Repository](https://github.com/CroissanTTs/MobileIR) · [Releases](https://github.com/CroissanTTs/MobileIR/releases) · [Issues](https://github.com/CroissanTTs/MobileIR/issues). Repository metadata is in [repository.json](config/repository.json).
 
+**Current stable release: [v0.4.1](https://github.com/CroissanTTs/MobileIR/releases/tag/v0.4.1)** · [Download MobileIR-0.4.1.apk](https://github.com/CroissanTTs/MobileIR/releases/download/v0.4.1/MobileIR-0.4.1.apk) · [Checksums](https://github.com/CroissanTTs/MobileIR/releases/download/v0.4.1/SHA256SUMS)
+
 ## Background and current stage
 
 The project began with a CB360 originally intended for face/body-temperature screening. The maintainer found that the original app's temperature behavior and usability did not adequately support object inspection. Mobile IR adapts this hardware for inspecting objects and finding thermal differences, with a phone interface influenced by features available in other product lines.
 
-The app is **usable and under continuing validation**. No reliable reference thermometer has yet been used to establish absolute temperature accuracy or a verified error specification. A numeric reading alone does not prove an accurate temperature. Use the thermal image to find relative differences, then examine surface estimates under stable conditions.
+The maintainer has confirmed stable behavior in their use and designated **0.4.1 as a stable release**. No reliable reference thermometer has yet been used to establish absolute temperature accuracy or a verified error specification. Functional stability does not establish temperature accuracy. Use the thermal image to find relative differences, then examine surface estimates under stable conditions.
 
 Project-authored code, documentation, and configuration, including the independent imaging and temperature cores, use the [MIT license](LICENSE). The current app runs **only the project's independent core**. Its build contains no original NativeCore, FFmpeg, x264, or vendor color tables and requires no vendor APK. Build and test tools retain their own licenses: see [NOTICE](NOTICE), [third-party materials](docs/THIRD_PARTY.md), and [provenance](docs/PROVENANCE.md).
 
@@ -68,7 +70,13 @@ USB power, connector direction, and Camera2 capabilities differ by phone. Compat
 
 ### Install and choose a language
 
-Maintainer-published APKs will be available in [GitHub Releases](https://github.com/CroissanTTs/MobileIR/releases). Before the first release, or to build your own version, follow the source-build steps below. Connect CB360 and grant USB access to view thermal frames. RGB is optional and does not determine the thermal connection.
+1. Download `MobileIR-0.4.1.apk` from the [v0.4.1 release page](https://github.com/CroissanTTs/MobileIR/releases/tag/v0.4.1), rather than a source ZIP.
+2. Open the APK on Android, allow installation from your browser or file manager when prompted, and install it.
+3. Connect CB360, choose Mobile IR, and grant USB access. RGB is optional; camera permission is needed only when enabling the phone camera.
+
+This stable release retains the maintainer-tested **Debug build and its existing signing certificate**. The filename omits `debug`; the APK has not been rebuilt or re-signed. “Stable” describes the project's release status, not the Gradle `release` build type. The APK retains its debuggable flag and is distributed as a GitHub download. See [releasing](docs/RELEASING.md) for signing, updates, and future non-Debug builds.
+
+An older project build signed with the same certificate can be updated in place while preserving settings. Self-built APKs or other apps with the same package name may use a different certificate. Android rejects an in-place update when signatures differ; uninstalling clears private app settings, so preserve anything needed first. Compare the APK's SHA-256 with the release's `SHA256SUMS`.
 
 The app defaults to Chinese. Tap the top settings icon, open **语言 / Language**, and select **中文** or **English**. Your choice survives restart. Changing the language rebuilds the interface; acquisition resumes according to the device connection, and measurement/alignment settings are retained. The repository's default README is [Chinese](README.md).
 
@@ -98,7 +106,7 @@ Requirements: JDK 17 and Android SDK Platform 36. No vendor APK, NDK, or recorde
 bash scripts/build.sh
 ```
 
-The script runs Android unit tests, assembles Debug, runs lint, and audits the APK. Outputs: `android/app/build/outputs/apk/debug/app-debug.apk` and `artifacts/cb360-verification-0.4.1.apk`. Debug signing is for local testing; maintainers configure their own release signing. Calibration is read from the attached device over USB, not bundled with the app.
+The script runs Android unit tests, assembles Debug, runs lint, and audits the APK. Outputs: `android/app/build/outputs/apk/debug/app-debug.apk` and `artifacts/cb360-verification-0.4.1.apk`. Your local Debug certificate may differ from the distributed APK's; source builds are not guaranteed to be byte-identical. The existing distributed APK and certificate are retained, while future non-Debug builds require a separate release signing configuration. Calibration is read from the attached device over USB, not bundled with the app.
 
 See [building](docs/BUILDING.md) for environments, Windows commands, test scope, and troubleshooting, and [releasing](docs/RELEASING.md) for signing and distribution.
 
@@ -196,5 +204,7 @@ Use the repository's [issue templates](https://github.com/CroissanTTs/MobileIR/i
 ## Contributing and licensing
 
 See [CONTRIBUTING](CONTRIBUTING.md), [SECURITY](SECURITY.md), and [CHANGELOG](CHANGELOG.md).
+
+See [the algorithm guide](docs/ALGORITHM.md) for the independent core's data flow and supported inputs, and [the distribution audit](docs/DISTRIBUTION_AUDIT.md) for the boundary between public materials and private legacy backups.
 
 Project-authored code, documentation, and configuration are under [MIT](LICENSE), permitting use, modification, and distribution with the copyright and license notice retained. Gradle Wrapper and build/test dependencies retain their own licenses; see [NOTICE](NOTICE) and [third-party materials](docs/THIRD_PARTY.md). MIT does not grant rights to vendor materials, GUIDE trademarks, device firmware, or diagnostics. Mobile IR is a community adaptation, not an official GUIDE product.
